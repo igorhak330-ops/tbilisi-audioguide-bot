@@ -4,7 +4,14 @@ import os
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 # ========== НАСТРОЙКИ ==========
-TOKEN = '8202436906:AAHd7yXQghBByrZWUMOJdZyPXUkJPyNMqlk'  # Замени на свой токен
+import os
+
+TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
+if not TOKEN:
+    # Для локального тестирования (эта строка не попадёт в GitHub Actions)
+    TOKEN = 'ЗДЕСЬ_ТВОЙ_ТОКЕН'
+
+bot = telebot.TeleBot(TOKEN)
 bot = telebot.TeleBot(TOKEN)
 
 # Хранилище: { chat_id: { 'step': step_id, 'message_id': msg_id, 'audio_ids': [id1, id2, ...] } }
